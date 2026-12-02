@@ -24,4 +24,4 @@ sudo -H chown -R $(id --name --user): log
 (echo "secret_key_base: $(bin/rails secret)") | \
   EDITOR="tee" bin/rails credentials:edit
 
-xvfb-run passenger start
+xvfb-run passenger start --disable-security-update-check
