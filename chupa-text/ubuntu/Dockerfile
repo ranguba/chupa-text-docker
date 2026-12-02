@@ -88,6 +88,8 @@ RUN \
   bundle config set --local without "development test" && \
   bundle install --jobs=1 && \
   sudo gem install passenger && \
+  passenger-config install-standalone-runtime --auto && \
+  passenger-config build-native-support && \
   sudo apt clean && \
   sudo rm -rf /var/lib/apt/lists/* && \
   sudo rm -rf /var/cache/apt/archives/*
