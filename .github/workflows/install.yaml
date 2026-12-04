@@ -104,10 +104,10 @@ jobs:
             --silent \
             --show-error \
             --fail-with-body \
-            --retry 10 \
-            --retry-delay 10 \
-            --retry-all-errors \
             http://127.0.0.1:20080/up
+          health=$(sudo podman container inspect chupa-text | jq -r '.[0].State.Health.Status')
+          echo "${health}"
+          test "${health}" = "healthy"
       - name: Test restart
         run: |
           sudo systemctl restart chupa-text
@@ -132,6 +132,8 @@ jobs:
             --retry-delay 10 \
             --retry-all-errors \
             http://127.0.0.1:20080/up
+          # The service becomes active after the next health check succeeds.
+          sleep 15
           sudo systemctl status chupa-text chupa-text-proxy
       - name: Test stop
         run: |
@@ -189,10 +191,10 @@ jobs:
             --silent \
             --show-error \
             --fail-with-body \
-            --retry 10 \
-            --retry-delay 10 \
-            --retry-all-errors \
             http://127.0.0.1:20080/up
+          health=$(sudo podman container inspect chupa-text | jq -r '.[0].State.Health.Status')
+          echo "${health}"
+          test "${health}" = "healthy"
       - name: Test image
         run: |
           image=$(sudo podman container inspect chupa-text | jq -r '.[0].ImageName')

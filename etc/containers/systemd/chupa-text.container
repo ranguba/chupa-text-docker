@@ -15,6 +15,18 @@ Environment=RAILS_SERVE_STATIC_FILES=true
 EnvironmentFile=/var/lib/chupa-text/chupa-text.env
 Volume=/var/log/chupa-text/rails:/home/chupa-text/chupa-text-http-server/log:z
 
+# Wait until ChupaText can accept requests.
+# `systemctl start chupa-text` returns after the health check succeeds.
+# So units that have `After=chupa-text.service` are started after ChupaText is ready.
+#
+# `Notify=healthy` requires Podman 5.0 or later.
+#
+# We need `--noproxy` because http_proxy is set in the container.
+HealthCmd=curl --fail --silent --output /dev/null --noproxy 127.0.0.1 http://127.0.0.1:3000/up
+HealthInterval=10s
+HealthStartPeriod=2m
+Notify=healthy
+
 [Service]
 Restart=always
 TimeoutSec=5min
