@@ -15,7 +15,7 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 
 FROM ubuntu:26.04
-MAINTAINER groonga
+LABEL org.opencontainers.image.authors="groonga"
 
 RUN \
   echo "debconf debconf/frontend select Noninteractive" | \
