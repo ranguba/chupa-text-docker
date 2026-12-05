@@ -108,16 +108,22 @@ jobs:
         if: always()
         run: |
           podman container rm -f chupa-text || :
+      - name: Add a versioned tag
+        if: github.ref_type == 'tag'
+        run: |
+          echo "VERSION_TAGS=ghcr.io/${GITHUB_REPOSITORY}:${{ matrix.id }}-${GITHUB_REF_NAME}" >> "${GITHUB_ENV}"
       - uses: docker/build-push-action@v7
         id: docker_build
         with:
           context: chupa-text/${{ matrix.id }}
           push: ${{ env.NEED_PUSH }}
-          tags: ${{ env.TAGS }}
+          tags: |
+            ${{ env.TAGS }}
+            ${{ env.VERSION_TAGS }}
       - name: Image info
         run: |
           echo "ref: ${{ github.ref }}"
-          echo "tags: ${{ env.TAGS }}"
+          echo "tags: ${{ env.TAGS }} ${{ env.VERSION_TAGS }}"
           echo "digest: ${{ steps.docker_build.outputs.digest }}"
   proxy:
     name: proxy
@@ -193,14 +199,20 @@ jobs:
         if: always()
         run: |
           podman container rm -f proxy || :
+      - name: Add a versioned tag
+        if: github.ref_type == 'tag'
+        run: |
+          echo "VERSION_TAGS=ghcr.io/${GITHUB_REPOSITORY}:proxy-${GITHUB_REF_NAME}" >> "${GITHUB_ENV}"
       - uses: docker/build-push-action@v7
         id: docker_build
         with:
           context: proxy
           push: ${{ env.NEED_PUSH }}
-          tags: ${{ env.TAGS }}
+          tags: |
+            ${{ env.TAGS }}
+            ${{ env.VERSION_TAGS }}
       - name: Image info
         run: |
           echo "ref: ${{ github.ref }}"
-          echo "tags: ${{ env.TAGS }}"
+          echo "tags: ${{ env.TAGS }} ${{ env.VERSION_TAGS }}"
           echo "digest: ${{ steps.docker_build.outputs.digest }}"
