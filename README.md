@@ -129,6 +129,11 @@ Here are the sample drop-in files in `/var/lib/chupa-text/etc/containers/systemd
   * The subnet for internal network.
   * The default is `172.19.0.0/24`.
 
+**If SELinux is enabled on your host, we recommend the Debian image.**
+With the Ubuntu image, you can extract text but SELinux denials (AVC) are logged every time some formats such as RTF are processed.
+So a lot of noisy logs are recorded.
+`glycin` upstream has [no plans to change this behavior](https://gitlab.gnome.org/GNOME/glycin/-/work_items/337).
+
 For example, use the following to use Debian instead of Ubuntu:
 
 ```console
