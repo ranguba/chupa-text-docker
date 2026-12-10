@@ -123,6 +123,7 @@ Here are the sample drop-in files in `/var/lib/chupa-text/etc/containers/systemd
 * `chupa-text.container.d/image.conf`
   * The image for ChupaText.
   * You can use Debian instead of Ubuntu.
+  * You can also use a versioned image such as `ubuntu-2026.12.10.0` to pin the version.
 * `chupa-text-proxy.container.d/image.conf`
   * The image for proxy.
 * `chupa-text.network.d/subnet.conf`
