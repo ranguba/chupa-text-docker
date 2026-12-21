@@ -73,6 +73,7 @@ USER chupa-text
 WORKDIR /home/chupa-text
 
 ENV RAILS_ENV=production
+ENV MALLOC_ARENA_MAX=2
 
 ENV CHUPA_TEXT_DOCKER_VERSION=2026.12.11.0
 RUN git clone --depth 1 https://github.com/ranguba/chupa-text-http-server.git

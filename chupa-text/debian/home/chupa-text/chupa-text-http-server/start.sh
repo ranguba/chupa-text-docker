@@ -24,4 +24,12 @@ sudo -H chown -R $(id --name --user): log
 (echo "secret_key_base: $(bin/rails secret)") | \
   EDITOR="tee" bin/rails credentials:edit
 
-xvfb-run passenger start --disable-security-update-check
+set -- --disable-security-update-check
+if [ -n "${CHUPA_TEXT_PASSENGER_MAX_POOL_SIZE:-}" ]; then
+  set -- "$@" --max-pool-size "${CHUPA_TEXT_PASSENGER_MAX_POOL_SIZE}"
+fi
+if [ "${CHUPA_TEXT_PASSENGER_MAX_REQUESTS:-500}" != "0" ]; then
+  set -- "$@" --max-requests "${CHUPA_TEXT_PASSENGER_MAX_REQUESTS:-500}"
+fi
+
+xvfb-run passenger start "$@"
