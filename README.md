@@ -42,6 +42,24 @@ $ sudo -H ln -fs \
                        /etc/logrotate.d/chupa-text
 ```
 
+#### Change ChupaText configuration (optional)
+
+You can change ChupaText configuration by `/var/lib/chupa-text/chupa-text.env`.
+See comments in the file for available configurations.
+
+For example, you can limit memory usage by the following configurations:
+
+* `PASSENGER_MAX_POOL_SIZE`
+  * The max number of processes that extract text.
+* `PASSENGER_MAX_REQUESTS`
+  * Restart a process after it processes the specified number of requests.
+
+If you change the file after ChupaText is started, restart ChupaText:
+
+```console
+$ sudo -H systemctl restart chupa-text
+```
+
 ### With Docker
 
 #### Install Docker
